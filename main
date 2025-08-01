@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindmate - Mental Health Chatbot Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f6faff;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #a3bffa, #d6eaff);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2b6cb0;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #4c51bf;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #e6f3ff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: 3rem;
+            color: #2b6cb0;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .cta-button {
+            background: #4c51bf;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(76, 81, 191, 0.3);
+        }
+        h2 {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            color: #2b6cb0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #about {
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+        #about p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        #features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .feature {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        .feature img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+        }
+        .feature h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: #2b6cb0;
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: #4a5568;
+        }
+        #contact {
+            background: #e6f3ff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        label {
+            font-weight: 600;
+            color: #2b6cb0;
+        }
+        input, textarea {
+            padding: 0.8rem;
+            border: 2px solid #d6eaff;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4c51bf;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-button {
+            background: #4c51bf;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .submit-button:hover {
+            background: #434190;
+        }
+        footer {
+            background: #a3bffa;
+            padding: 1.5rem;
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0.8rem 1.5rem;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            nav a {
+                font-size: 0.85rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            #features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Mindmate</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home">
+            <div class="hero">
+                <h1>Welcome to Mindmate</h1>
+                <p>Your personal mental health chatbot assistant with integrated study tools for a balanced mind.</p>
+                <button class="cta-button">Try Mindmate Now</button>
+            </div>
+        </section>
+        <section id="about">
+            <h2>Why Mindmate?</h2>
+            <p>Mindmate is more than just a chatbot—it's your all-in-one companion for mental well-being and academic success. Unlike general-purpose AI like ChatGPT, Mindmate is uniquely tailored for students, blending mental health support with productivity tools. Our empathetic chatbot, inspired by evidence-based techniques like CBT, guides you through stress and anxiety with personalized conversations. Integrated study tools, including a smart timer, detailed logs, and curated music, create a holistic experience that other study apps can’t match. Mindmate empowers students to thrive by fostering focus, resilience, and emotional balance, making it the ultimate tool for a healthier, more productive academic journey.</p>
+        </section>
+        <section id="features">
+            <h2>Discover Mindmate’s Unique Features</h2>
+            <div class="feature">
+                <img src="https://via.placeholder.com/60" alt="Study Timer Icon">
+                <h3>Smart Study Timer</h3>
+                <p>Boost productivity with our intelligent study timer, designed to optimize focus using the Pomodoro technique and personalized intervals. Unlike generic timers in other apps, Mindmate adapts to your study patterns, suggesting breaks to reduce burnout and enhance mental clarity.</p>
+            </div>
+            <div class="feature">
+                <img src="https://via.placeholder.com/60" alt="Study Logs Icon">
+                <h3>Insightful Study Logs</h3>
+                <p>Track your progress with detailed, analytics-driven study logs. Unlike basic tracking in other apps, Mindmate provides actionable insights, helping you identify peak productivity times and habits, so you can study smarter and maintain mental well-being.</p>
+            </div>
+            <div class="feature">
+                <img src="https://via.placeholder.com/60" alt="Music Icon">
+                <h3>Curated Focus Music</h3>
+                <p>Elevate your study sessions with scientifically curated music playlists designed to reduce stress and enhance concentration. Unlike generic music apps, Mindmate’s selections are tailored to support mental health, creating a calming environment for focused work.</p>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">Email: min_htut_khaing@students.edu.sg</p>
+            <p style="text-align: center;">please paynow me: 88868432</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Mindmate, Makers Club. Min, Etienne and Ryan. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 60,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
